@@ -80,6 +80,7 @@ public static class FactoryBuilderExtensions
 
 In the startup of your site set:
 
+```
 var factory = FactoryBuilder
     .Build()
     .WithProfile<ControllerProfile>()
@@ -87,8 +88,11 @@ var factory = FactoryBuilder
 
 ControllerBuilder.Current.SetControllerFactory(new HyperIoCControllerFactory(factory));
 
+```
+
 And create a profile to register your controllers:
 
+```
 public class ControllerProfile : FactoryProfile
 {
     public override void Construct(IFactoryBuilder builder)
@@ -96,3 +100,4 @@ public class ControllerProfile : FactoryProfile
         builder.AddControllers(typeof(MvcApplication).Assembly);
     }
 }
+```
