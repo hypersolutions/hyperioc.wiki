@@ -42,10 +42,12 @@ public class MainProfile : FactoryProfile
 ```
 Using the _FactoryBuilder_ class allows you to separate your deployment configuration by environment. The **.WithProfile()** accepts a predicate so you can, for example read a value from your config file and load only specific profiles:
 ```
+var config = ConfigurationManager.AppSettings["Config"];
+
 var factory = FactoryBuilder
     .Build()
-    .WithProfile<DebugProfile>()
-    .WithProfile<LiveProfile>()
+    .WithProfile<DebugProfile>(() => config == "DEBUG")
+    .WithProfile<LiveProfile>(() => config == "LIVE")
     .Create();
 
 public class DebugProfile : FactoryProfile
