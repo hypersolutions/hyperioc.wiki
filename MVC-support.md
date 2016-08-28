@@ -47,7 +47,7 @@ public class HyperIoCControllerFactory : DefaultControllerFactory
 }
 ```
 
-**Note** The key in both cases tie up together.
+**Note** The key in _HyperIoCControllerFactory_ class and the controller type in the _HttpContextLifetimeManager_ should match.
 
 Create an extension to the _Item_ class:
 
