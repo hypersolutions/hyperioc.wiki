@@ -22,3 +22,21 @@ Or alternatively you can implement the _ILifetimeManager_ interface or (preferab
 var factory = new Factory();
 factory.Add<IAccountService, AccountService>().SetLifetimeTo(new HttpLifetimeManager());
 ```
+## The FactoryBuilder class
+A cleaner and more configurable way to construct your containers is to use the _FactoryBuilder_ class.
+```
+var factory = FactoryBuilder
+    .Build()
+    .WithProfile<MainProfile>()
+    .Create();
+```
+Where the _MainProfile_ class is defined:
+```
+public class MainProfile : FactoryProfile
+{
+    public override void Construct(IFactoryBuilder builder)
+    {
+        builder.Add<IAccountService, AccountService>();
+    }
+}
+```
