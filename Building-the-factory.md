@@ -67,7 +67,7 @@ public class LiveProfile : FactoryProfile
 }
 
 ```
-The **Build** method on the _FactoryBuilder_ accepts a _Factory_ instance. This allows you to chain _factories_ together is you so wish.
+The **Build** method on the _FactoryBuilder_ accepts a _Factory_ instance. This allows you to chain _factories_ together.
 
 ## Multiple interface instances
 For scenarios where you have multiple instances of the same interface, the **Add** method on the _Factory_ class allows for a key to be provided. In fact all types are registered with an implicit key created but you can specify your own:
