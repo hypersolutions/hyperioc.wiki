@@ -9,3 +9,6 @@ You can also get a specific instance if you have specified a key during construc
 ```
 var service = factory.Get<IAccountService>("KEY");
 ```
+## Self registration
+
+To aid factory style resolution throughout your code, the _IFactoryResolver_ interface.
