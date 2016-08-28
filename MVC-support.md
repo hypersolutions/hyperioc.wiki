@@ -66,11 +66,6 @@ And finally an extension to enumerate assembly with all the controllers and auto
 ```
 public static class FactoryBuilderExtensions
 {
-    /// <summary>
-    /// Adds all the IController instances in the assembly.
-    /// </summary>
-    /// <param name="builder">Builder to add to</param>
-    /// <param name="assembly">Assembly to load from</param>
     public static void AddControllers(this IFactoryBuilder builder, Assembly assembly)
     {
         foreach (var type in assembly.GetTypes().Where(t => typeof(IController).IsAssignableFrom(t)))
