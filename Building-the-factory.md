@@ -67,3 +67,4 @@ public class LiveProfile : FactoryProfile
 }
 
 ```
+The **Build** method on the _FactoryBuilder_ accepts a _Factory_ instance. This allows you to chain _factories_ together is you so wish.
